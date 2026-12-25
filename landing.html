@@ -970,6 +970,7 @@ footer {
   line-height:1.6
 }
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <!-- ACCESSIBILITY: This keyboard-visible link skips directly to main content. Keep id="main". -->
@@ -1057,6 +1058,7 @@ footer {
 <div class="two"><div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div><div><label for="phone">Telephone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div><div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div><div><label for="address">Address</label><input id="address" name="address" autocomplete="street-address" required></div></div>
 <div><label for="comments">How can we help? <span>(optional)</span></label><textarea id="comments" name="comments" placeholder="Tell us what you’re seeing, where you’re seeing it, or what you’d like to know about the seasonal plan."></textarea></div>
 <!-- SUBMIT: Button text can change. Keep type="submit" and id="submitBtn" for the integration. -->
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAHBrVx5Th9rj_hQ2"></div>
 <button class="btn" id="submitBtn" type="submit">Request my free quote <span aria-hidden="true">↗</span></button>
 <p class="form-note">By submitting, you’re asking Custom Pest to contact you about your request.</p>
 <!-- FEEDBACK: script.js can write success/error messages here. Keep aria-live/aria-atomic
