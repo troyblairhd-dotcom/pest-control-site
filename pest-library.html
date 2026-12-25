@@ -46,6 +46,16 @@
   .hero h1{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.15;letter-spacing:-.025em;
     margin:0 0 .75rem;font-weight:800}
   .hero p{font-size:1.06rem;color:var(--ink-soft);max-width:66ch;margin:0}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2rem;align-items:center}
+  @media (max-width:760px){.hero-grid{grid-template-columns:1fr;gap:1.35rem}
+    .pest-photo{max-width:340px}}
+  .pest-photo{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;
+    border-radius:var(--radius);border:1px solid var(--line);background:var(--green-tint);
+    box-shadow:var(--shadow)}
+  .pest-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pest-photo-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:1rem;text-align:center;font-size:.82rem;font-weight:700;letter-spacing:.02em;
+    color:var(--green-dark);opacity:.5}
   .meta-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.25rem 0 0}
   .meta-pill{font-size:.78rem;font-weight:700;letter-spacing:.03em;padding:.35rem .8rem;
     border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-soft)}
@@ -116,6 +126,12 @@
     border-radius:999px;padding:.22rem .6rem;margin-bottom:.7rem}
   .pest-card h3{margin:0 0 .4rem;font-size:1.06rem;font-weight:750;letter-spacing:-.012em;color:var(--green-dark)}
   .pest-card p{margin:0 0 1rem;font-size:.9rem;color:var(--ink-soft);flex:1}
+  .pest-thumb{position:relative;aspect-ratio:16/10;margin:-1.15rem -1.2rem 1rem;
+    overflow:hidden;background:var(--green-tint);border-bottom:1px solid var(--line);
+    border-radius:var(--radius) var(--radius) 0 0}
+  .pest-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pest-thumb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:.5rem;text-align:center;font-size:.76rem;font-weight:700;color:var(--green-dark);opacity:.5}
   .pest-link{font-size:.85rem;font-weight:700;color:var(--green);display:inline-flex;align-items:center;gap:.3rem}
   .pest-card:hover .pest-link{gap:.55rem}
   .pest-link::after{content:"\2192"}
@@ -190,289 +206,337 @@ const PESTS = [
     "name": "Fire Ant",
     "category": "Ants",
     "blurb": "Red imported fire ants build dome-shaped mounds in lawns and deliver painful stings that form white pustules.",
-    "href": "/fire-ant-control"
+    "href": "/fire-ant-control",
+    "img": "/images/pests/fire-ant.jpg"
   },
   {
     "name": "Carpenter Ant",
     "category": "Ants",
     "blurb": "Large black ants that excavate galleries in damp or damaged wood.",
-    "href": "/carpenter-ant-control"
+    "href": "/carpenter-ant-control",
+    "img": "/images/pests/carpenter-ant.jpg"
   },
   {
     "name": "Odorous House Ant",
     "category": "Ants",
     "blurb": "Small brown ants that trail along counters and release a rotten-coconut odor when crushed.",
-    "href": "/odorous-house-ant-control"
+    "href": "/odorous-house-ant-control",
+    "img": "/images/pests/odorous-house-ant.jpg"
   },
   {
     "name": "Pavement Ant",
     "category": "Ants",
     "blurb": "Small brown ants that nest in the cracks of driveways, sidewalks, and patios.",
-    "href": "/pavement-ant-control"
+    "href": "/pavement-ant-control",
+    "img": "/images/pests/pavement-ant.jpg"
   },
   {
     "name": "Eastern Subterranean Termite",
     "category": "Termites",
     "blurb": "The most destructive termite species in Alabama.",
-    "href": "/eastern-subterranean-termite-control"
+    "href": "/eastern-subterranean-termite-control",
+    "img": "/images/pests/eastern-subterranean-termite.jpg"
   },
   {
     "name": "Formosan Termite",
     "category": "Termites",
     "blurb": "An aggressive species that builds carton nests inside wall voids and can damage a structure far faster than native termites.",
-    "href": "/formosan-termite-control"
+    "href": "/formosan-termite-control",
+    "img": "/images/pests/formosan-termite.jpg"
   },
   {
     "name": "Carpenter Bee",
     "category": "Termites",
     "blurb": "Large, solitary bees that bore perfectly round half-inch holes into fascia, trim, and decks.",
-    "href": "/carpenter-bee-control"
+    "href": "/carpenter-bee-control",
+    "img": "/images/pests/carpenter-bee.jpg"
   },
   {
     "name": "Powderpost Beetle",
     "category": "Termites",
     "blurb": "Small wood-boring beetles whose larvae reduce hardwood to a fine flour-like dust.",
-    "href": "/powderpost-beetle-control"
+    "href": "/powderpost-beetle-control",
+    "img": "/images/pests/powderpost-beetle.jpg"
   },
   {
     "name": "German Cockroach",
     "category": "Cockroaches",
     "blurb": "The most common indoor cockroach and the hardest to eliminate.",
-    "href": "/german-cockroach-control"
+    "href": "/german-cockroach-control",
+    "img": "/images/pests/german-cockroach.jpg"
   },
   {
     "name": "American Cockroach",
     "category": "Cockroaches",
     "blurb": "The largest roach found indoors in Alabama.",
-    "href": "/american-cockroach-control"
+    "href": "/american-cockroach-control",
+    "img": "/images/pests/american-cockroach.jpg"
   },
   {
     "name": "Smokybrown Cockroach",
     "category": "Cockroaches",
     "blurb": "A dark mahogany roach that breeds outdoors in mulch and leaf litter, then moves inside when weather turns cold or wet.",
-    "href": "/smokybrown-cockroach-control"
+    "href": "/smokybrown-cockroach-control",
+    "img": "/images/pests/smokybrown-cockroach.jpg"
   },
   {
     "name": "Oriental Cockroach",
     "category": "Cockroaches",
     "blurb": "A dark, sluggish roach that prefers damp, cool locations like crawlspaces and basements.",
-    "href": "/oriental-cockroach-control"
+    "href": "/oriental-cockroach-control",
+    "img": "/images/pests/oriental-cockroach.jpg"
   },
   {
     "name": "Brown Recluse",
     "category": "Spiders",
     "blurb": "A venomous spider whose bite can cause serious tissue damage.",
-    "href": "/brown-recluse-control"
+    "href": "/brown-recluse-control",
+    "img": "/images/pests/brown-recluse.jpg"
   },
   {
     "name": "Black Widow",
     "category": "Spiders",
     "blurb": "A glossy black spider with a red hourglass marking, whose venom is medically significant.",
-    "href": "/black-widow-control"
+    "href": "/black-widow-control",
+    "img": "/images/pests/black-widow.jpg"
   },
   {
     "name": "Wolf Spider",
     "category": "Spiders",
     "blurb": "A large hunting spider that doesn't build webs.",
-    "href": "/wolf-spider-control"
+    "href": "/wolf-spider-control",
+    "img": "/images/pests/wolf-spider.jpg"
   },
   {
     "name": "Cellar Spider",
     "category": "Spiders",
     "blurb": "The long-legged 'daddy long-legs' spider that hangs in corners of basements and garages.",
-    "href": "/cellar-spider-control"
+    "href": "/cellar-spider-control",
+    "img": "/images/pests/cellar-spider.jpg"
   },
   {
     "name": "Scorpion",
     "category": "Spiders",
     "blurb": "The southern stripeless scorpion is found across north Alabama.",
-    "href": "/scorpion-control"
+    "href": "/scorpion-control",
+    "img": "/images/pests/scorpion.jpg"
   },
   {
     "name": "Centipede",
     "category": "Spiders",
     "blurb": "A fast-moving predator with many legs that hunts other insects.",
-    "href": "/centipede-control"
+    "href": "/centipede-control",
+    "img": "/images/pests/centipede.jpg"
   },
   {
     "name": "Yellow Jacket",
     "category": "Stinging",
     "blurb": "The most aggressive stinging insect in the region and the source of most sting incidents.",
-    "href": "/yellow-jacket-control"
+    "href": "/yellow-jacket-control",
+    "img": "/images/pests/yellow-jacket.jpg"
   },
   {
     "name": "Paper Wasp",
     "category": "Stinging",
     "blurb": "Builds small open-comb nests under eaves, porch ceilings, and shutters.",
-    "href": "/paper-wasp-control"
+    "href": "/paper-wasp-control",
+    "img": "/images/pests/paper-wasp.jpg"
   },
   {
     "name": "Bald-Faced Hornet",
     "category": "Stinging",
     "blurb": "A large black-and-white hornet that builds a distinctive teardrop-shaped paper nest in trees and under eaves.",
-    "href": "/bald-faced-hornet-control"
+    "href": "/bald-faced-hornet-control",
+    "img": "/images/pests/bald-faced-hornet.jpg"
   },
   {
     "name": "European Hornet",
     "category": "Stinging",
     "blurb": "A large brown-and-yellow hornet that forages at night around exterior lights and strips bark from shrubs.",
-    "href": "/european-hornet-control"
+    "href": "/european-hornet-control",
+    "img": "/images/pests/european-hornet.jpg"
   },
   {
     "name": "Cicada Killer",
     "category": "Stinging",
     "blurb": "A very large wasp that looks alarming but rarely stings people.",
-    "href": "/cicada-killer-control"
+    "href": "/cicada-killer-control",
+    "img": "/images/pests/cicada-killer.jpg"
   },
   {
     "name": "Mosquito",
     "category": "Biting",
     "blurb": "Breeds in any standing water and peaks in the humid Alabama summer.",
-    "href": "/mosquito-control"
+    "href": "/mosquito-control",
+    "img": "/images/pests/mosquito.jpg"
   },
   {
     "name": "Bed Bug",
     "category": "Biting",
     "blurb": "Hides in mattress seams and box springs and feeds at night.",
-    "href": "/bed-bug-control"
+    "href": "/bed-bug-control",
+    "img": "/images/pests/bed-bug.jpg"
   },
   {
     "name": "Flea",
     "category": "Biting",
     "blurb": "Bites pets and people, usually around the ankles.",
-    "href": "/flea-control"
+    "href": "/flea-control",
+    "img": "/images/pests/flea.jpg"
   },
   {
     "name": "Lone Star Tick",
     "category": "Biting",
     "blurb": "Common in wooded lots across Jackson County.",
-    "href": "/lone-star-tick-control"
+    "href": "/lone-star-tick-control",
+    "img": "/images/pests/lone-star-tick.jpg"
   },
   {
     "name": "American Dog Tick",
     "category": "Biting",
     "blurb": "Found along trails and field edges, and the tick most often found attached to dogs.",
-    "href": "/american-dog-tick-control"
+    "href": "/american-dog-tick-control",
+    "img": "/images/pests/american-dog-tick.jpg"
   },
   {
     "name": "Chigger",
     "category": "Biting",
     "blurb": "Microscopic mite larvae that attach in skin folds and cause intense, maddening itching.",
-    "href": "/chigger-control"
+    "href": "/chigger-control",
+    "img": "/images/pests/chigger.jpg"
   },
   {
     "name": "House Mouse",
     "category": "Rodents",
     "blurb": "The most common rodent invader.",
-    "href": "/house-mouse-control"
+    "href": "/house-mouse-control",
+    "img": "/images/pests/house-mouse.jpg"
   },
   {
     "name": "Norway Rat",
     "category": "Rodents",
     "blurb": "A large, cautious rat that burrows near foundations, sewers, and retaining walls.",
-    "href": "/norway-rat-control"
+    "href": "/norway-rat-control",
+    "img": "/images/pests/norway-rat.jpg"
   },
   {
     "name": "Roof Rat",
     "category": "Rodents",
     "blurb": "An agile climber that reaches attics via tree limbs, power lines, and gaps in the roofline.",
-    "href": "/roof-rat-control"
+    "href": "/roof-rat-control",
+    "img": "/images/pests/roof-rat.jpg"
   },
   {
     "name": "Gray Squirrel",
     "category": "Rodents",
     "blurb": "Chews entry holes into fascia and soffits to den in attics.",
-    "href": "/gray-squirrel-control"
+    "href": "/gray-squirrel-control",
+    "img": "/images/pests/gray-squirrel.jpg"
   },
   {
     "name": "Raccoon",
     "category": "Rodents",
     "blurb": "Strong enough to tear open soffits and displace roof vents to den in an attic.",
-    "href": "/raccoon-control"
+    "href": "/raccoon-control",
+    "img": "/images/pests/raccoon.jpg"
   },
   {
     "name": "Opossum",
     "category": "Rodents",
     "blurb": "Dens under decks, sheds, and porches.",
-    "href": "/opossum-control"
+    "href": "/opossum-control",
+    "img": "/images/pests/opossum.jpg"
   },
   {
     "name": "Bat",
     "category": "Rodents",
     "blurb": "Colonizes attics and wall voids in large numbers.",
-    "href": "/bat-control"
+    "href": "/bat-control",
+    "img": "/images/pests/bat.jpg"
   },
   {
     "name": "Mole",
     "category": "Rodents",
     "blurb": "Creates raised ridges and volcano-shaped mounds across lawns as it tunnels for grubs and earthworms.",
-    "href": "/mole-control"
+    "href": "/mole-control",
+    "img": "/images/pests/mole.jpg"
   },
   {
     "name": "Silverfish",
     "category": "Household",
     "blurb": "Chews paper, glue, and fabric in humid, dark spaces.",
-    "href": "/silverfish-control"
+    "href": "/silverfish-control",
+    "img": "/images/pests/silverfish.jpg"
   },
   {
     "name": "Earwig",
     "category": "Household",
     "blurb": "A moisture-loving scavenger that gathers under mulch, siding, and doormats.",
-    "href": "/earwig-control"
+    "href": "/earwig-control",
+    "img": "/images/pests/earwig.jpg"
   },
   {
     "name": "Millipede",
     "category": "Household",
     "blurb": "Migrates in numbers onto porches and into garages after heavy rain.",
-    "href": "/millipede-control"
+    "href": "/millipede-control",
+    "img": "/images/pests/millipede.jpg"
   },
   {
     "name": "Boxelder Bug",
     "category": "Household",
     "blurb": "Swarms sunny south-facing walls in fall, then works into wall voids to overwinter.",
-    "href": "/boxelder-bug-control"
+    "href": "/boxelder-bug-control",
+    "img": "/images/pests/boxelder-bug.jpg"
   },
   {
     "name": "Stink Bug",
     "category": "Household",
     "blurb": "The brown marmorated stink bug overwinters inside wall voids and emerges indoors on warm days.",
-    "href": "/stink-bug-control"
+    "href": "/stink-bug-control",
+    "img": "/images/pests/stink-bug.jpg"
   },
   {
     "name": "Lady Beetle",
     "category": "Household",
     "blurb": "Beneficial in a garden, a nuisance in a house.",
-    "href": "/lady-beetle-control"
+    "href": "/lady-beetle-control",
+    "img": "/images/pests/lady-beetle.jpg"
   },
   {
     "name": "Cricket",
     "category": "Household",
     "blurb": "Field and house crickets move indoors in late summer and fall.",
-    "href": "/cricket-control"
+    "href": "/cricket-control",
+    "img": "/images/pests/cricket.jpg"
   },
   {
     "name": "Fruit Fly",
     "category": "Household",
     "blurb": "Breeds in overripe produce and residue in recycling bins.",
-    "href": "/fruit-fly-control"
+    "href": "/fruit-fly-control",
+    "img": "/images/pests/fruit-fly.jpg"
   },
   {
     "name": "Drain Fly",
     "category": "Household",
     "blurb": "Small fuzzy flies that breed in the organic film inside drain pipes.",
-    "href": "/drain-fly-control"
+    "href": "/drain-fly-control",
+    "img": "/images/pests/drain-fly.jpg"
   },
   {
     "name": "Pantry Moth",
     "category": "Household",
     "blurb": "The Indian meal moth infests flour, cereal, rice, and pet food.",
-    "href": "/pantry-moth-control"
+    "href": "/pantry-moth-control",
+    "img": "/images/pests/pantry-moth.jpg"
   },
   {
     "name": "Carpet Beetle",
     "category": "Household",
     "blurb": "Larvae chew wool rugs, upholstery, and stored clothing, leaving bare patches.",
-    "href": "/carpet-beetle-control"
+    "href": "/carpet-beetle-control",
+    "img": "/images/pests/carpet-beetle.jpg"
   }
 ];
 
@@ -523,6 +587,20 @@ const PESTS = [
       a.className = "pest-card";
       a.href = p.href;
 
+      var thumb = document.createElement("div");
+      thumb.className = "pest-thumb";
+      var thumbFallback = document.createElement("span");
+      thumbFallback.setAttribute("aria-hidden", "true");
+      thumbFallback.textContent = p.name;
+      var thumbImg = document.createElement("img");
+      thumbImg.src = p.img;
+      thumbImg.alt = p.name;
+      thumbImg.loading = "lazy";
+      thumbImg.decoding = "async";
+      thumbImg.addEventListener("error", function () { thumbImg.remove(); });
+      thumb.appendChild(thumbFallback);
+      thumb.appendChild(thumbImg);
+
       var tag = document.createElement("span");
       tag.className = "pest-tag";
       tag.textContent = p.category;
@@ -537,7 +615,7 @@ const PESTS = [
       link.className = "pest-link";
       link.textContent = "View identification guide";
 
-      a.appendChild(tag); a.appendChild(h3); a.appendChild(para); a.appendChild(link);
+      a.appendChild(thumb); a.appendChild(tag); a.appendChild(h3); a.appendChild(para); a.appendChild(link);
       grid.appendChild(a);
     });
 

@@ -47,6 +47,16 @@
   .hero h1{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.15;letter-spacing:-.025em;
     margin:0 0 .75rem;font-weight:800}
   .hero p{font-size:1.06rem;color:var(--ink-soft);max-width:66ch;margin:0}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2rem;align-items:center}
+  @media (max-width:760px){.hero-grid{grid-template-columns:1fr;gap:1.35rem}
+    .pest-photo{max-width:340px}}
+  .pest-photo{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;
+    border-radius:var(--radius);border:1px solid var(--line);background:var(--green-tint);
+    box-shadow:var(--shadow)}
+  .pest-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pest-photo-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:1rem;text-align:center;font-size:.82rem;font-weight:700;letter-spacing:.02em;
+    color:var(--green-dark);opacity:.5}
   .meta-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.25rem 0 0}
   .meta-pill{font-size:.78rem;font-weight:700;letter-spacing:.03em;padding:.35rem .8rem;
     border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-soft)}
@@ -109,13 +119,22 @@
 
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow">Household</span>
-    <h1>Fruit Fly</h1>
-    <p>Breeds in overripe produce and residue in recycling bins. Populations explode within days, and the source is almost always a forgotten piece of fruit or a dirty drain.</p>
-    <div class="meta-row">
-      <span class="meta-pill moderate">Threat level: Moderate</span>
-      <span class="meta-pill">Active: Summer–Fall</span>
-      <span class="meta-pill">Jackson County</span>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Household</span>
+        <h1>Fruit Fly</h1>
+        <p>Breeds in overripe produce and residue in recycling bins. Populations explode within days, and the source is almost always a forgotten piece of fruit or a dirty drain.</p>
+        <div class="meta-row">
+          <span class="meta-pill moderate">Threat level: Moderate</span>
+          <span class="meta-pill">Active: Summer–Fall</span>
+          <span class="meta-pill">Jackson County</span>
+        </div>
+      </div>
+      <figure class="pest-photo">
+        <span class="pest-photo-fallback" aria-hidden="true">Fruit Fly</span>
+        <img src="/images/pests/fruit-fly.jpg" alt="Fruit Fly" width="600" height="450"
+             loading="lazy" decoding="async" onerror="this.remove()">
+      </figure>
     </div>
   </div>
 </section>
